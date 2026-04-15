@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Partes del cerebro</title>
+<style>
+  body { font-family: Arial; text-align: center; }
+  .container { display: flex; justify-content: center; margin-top: 20px; }
+  .labels { margin: 10px; }
+  .label {
+    padding: 10px;
+    background: lightblue;
+    margin: 5px;
+    cursor: grab;
+  }
+  .brain {
+    position: relative;
+  }
+  .dropzone {
+    width: 100px;
+    height: 40px;
+    border: 2px dashed gray;
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<h2>Arrastra las partes del cerebro</h2>
+
+<div class="container">
+
+  <div class="labels">
+    <div class="label" draggable="true" id="frontal">Lóbulo frontal</div>
+    <div class="label" draggable="true" id="parietal">Lóbulo parietal</div>
+    <div class="label" draggable="true" id="temporal">Lóbulo temporal</div>
+  </div>
+
+  <div class="brain">
+    <img src="cerebro.png" width="400">
+
+    <div class="dropzone" data-match="frontal"
+         style="top:80px; left:30px;"></div>
+
+    <div class="dropzone" data-match="parietal"
+         style="top:40px; left:150px;"></div>
+
+    <div class="dropzone" data-match="temporal"
+         style="top:150px; left:140px;"></div>
+
+  </div>
+
+</div>
+
+<script>
+let dragged;
+
+document.querySelectorAll('.label').forEach(el => {
+  el.addEventListener('dragstart', e => {
+    dragged = e.target;
+  });
+});
+
+document.querySelectorAll('.dropzone').forEach(zone => {
+  zone.addEventListener('dragover', e => e.preventDefault());
+
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    if (zone.dataset.match === dragged.id) {
+      zone.style.background = "lightgreen";
+      zone.textContent = "✔ Correcto";
+    } else {
+      zone.style.background = "salmon";
+      zone.textContent = "❌ Intenta otra vez";
+    }
+  });
+});
+</script>
+
+</body>
+</html>
